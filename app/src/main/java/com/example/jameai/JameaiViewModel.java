@@ -1,0 +1,139 @@
+package com.example.jameai;
+
+
+import android.app.Application;
+
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+
+
+import java.util.List;
+
+
+public class JameaiViewModel extends AndroidViewModel {
+
+
+    private JameaiRepository repository;
+
+
+    public JameaiViewModel(@NonNull Application application) {
+        super(application);
+        repository = new JameaiRepository(application);
+    }
+
+
+    // --- User ---
+    public void insertUser(User user) {
+        repository.insertUser(user);
+    }
+
+
+    public void updateUser(User user) {
+        repository.updateUser(user);
+    }
+
+
+    public void deleteUser(User user) {
+        repository.deleteUser(user);
+    }
+
+
+    public LiveData<List<User>> getAllUsers() {
+        return repository.getAllUsers();
+    }
+
+
+    public LiveData<User> getUserById(int userId) {
+        return repository.getUserById(userId);
+    }
+
+
+    // --- Tool ---
+    public void insertTool(Tool tool) {
+        repository.insertTool(tool);
+    }
+
+
+    public void updateTool(Tool tool) {
+        repository.updateTool(tool);
+    }
+
+
+    public void deleteTool(Tool tool) {
+        repository.deleteTool(tool);
+    }
+
+
+    public LiveData<List<Tool>> getAllTools() {
+        return repository.getAllTools();
+    }
+
+
+    public LiveData<List<Tool>> getToolsByCategory(String category) {
+        return repository.getToolsByCategory(category);
+    }
+
+
+    public LiveData<List<Tool>> searchTools(String keyword) {
+        return repository.searchTools(keyword);
+    }
+
+
+    public LiveData<Tool> getToolById(int toolId) {
+        return repository.getToolById(toolId);
+    }
+
+
+    // --- Rental ---
+    public void insertRental(Rental rental) {
+        repository.insertRental(rental);
+    }
+
+
+    public void updateRental(Rental rental) {
+        repository.updateRental(rental);
+    }
+
+
+    public void deleteRental(Rental rental) {
+        repository.deleteRental(rental);
+    }
+
+
+    public void updateRentalStatus(int rentalId, String newStatus) {
+        repository.updateRentalStatus(rentalId, newStatus);
+    }
+
+
+    public LiveData<List<Rental>> getRentalsByRenter(int renterId) {
+        return repository.getRentalsByRenter(renterId);
+    }
+
+
+    public LiveData<List<Rental>> getIncomingRequests(int ownerId) {
+        return repository.getIncomingRequests(ownerId);
+    }
+
+
+    // --- FavoriteTool ---
+    public void insertFavorite(FavoriteTool favoriteTool) {
+        repository.insertFavorite(favoriteTool);
+    }
+
+
+    public void deleteFavorite(FavoriteTool favoriteTool) {
+        repository.deleteFavorite(favoriteTool);
+    }
+
+
+    public void removeFavorite(int toolId, int userId) {
+        repository.removeFavorite(toolId, userId);
+    }
+
+
+    public LiveData<List<Tool>> getUserFavoriteTools(int userId) {
+        return repository.getUserFavoriteTools(userId);
+    }
+}
