@@ -29,17 +29,17 @@ public class onBoarding extends AppCompatActivity {
         fragments.add(OnboardingFragment.newInstance(
                 "Rent Campus Tools Easily",
                 "Browse textbooks, calculators, and lab gear available at your university at affordable daily or semester rates.",
-                R.drawable.jame3i_logo
+                R.drawable.onboarding_1
         ));
         fragments.add(OnboardingFragment.newInstance(
                 "Share Your Gear & Earn Extra",
                 "List your unused books and tools with barcode scanning for instant smart pricing and rent them to fellow students.",
-                R.drawable.jame3i_logo
+                R.drawable.onboarding_2
         ));
         fragments.add(OnboardingFragment.newInstance(
                 "Safe Meetups & Offline Contracts",
                 "Book with a refundable deposit, meet at trusted campus bookstores, and access your rentals anytime—even offline.",
-                R.drawable.jame3i_logo
+                R.drawable.onboarding_3
         ));
 
         binding.onboardingVp.setAdapter(new OnboardingAdapter(this, fragments));
@@ -87,8 +87,7 @@ public class onBoarding extends AppCompatActivity {
         SharedPreferences prefs = getSharedPreferences("JameaiPrefs", MODE_PRIVATE);
         prefs.edit().putBoolean("onboarding_done", true).apply();
 
-        // We will update this to LoginActivity once it is built
-        Intent intent = new Intent(onBoarding.this, MainActivity.class);
+        Intent intent = new Intent(onBoarding.this, LoginActivity.class);
         startActivity(intent);
         finish();
     }
