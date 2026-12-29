@@ -25,7 +25,8 @@ public class JameaiConverter {
             return null;
         }
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        bitmap.compress(Bitmap.CompressFormat.PNG, 0, outputStream);
+        // JPEG keeps the photo small: Room cannot read a row larger than about 2 MB
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 80, outputStream);
         return outputStream.toByteArray();
     }
     @TypeConverter
