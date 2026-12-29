@@ -18,4 +18,9 @@ public interface UserDao {
     LiveData<List<User>> getAllUsers();
     @Query("SELECT * FROM User WHERE id = :userId")
     LiveData<User> getUserById(int userId);
+    @Query("SELECT * FROM User WHERE firebaseUid = :uid LIMIT 1")
+    LiveData<User> getUserByUid(String uid);
+    // Call only from a background thread
+    @Query("SELECT * FROM User WHERE firebaseUid = :uid LIMIT 1")
+    User getUserByUidSync(String uid);
 }
