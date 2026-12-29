@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each student can read and create only their own profile.
+    // A student can never set isVerified to true: the team does it in Firebase Console.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(
+          ['fullName', 'universityIdNumber', 'universityName', 'faculty', 'isVerified'])
+        && request.resource.data.isVerified == false;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['fullName', 'universityName', 'faculty']);
+      allow delete: if false;
+    }
+
+    // Any student can browse tools, but only the owner can publish, edit or delete.
+    match /tools/{toolId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.dailyPrice > 0
+        && request.resource.data.securityDeposit >= 0
+        && !('rating' in request.resource.data);
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && !('rating' in request.resource.data.diff(resource.data).affectedKeys());
+      allow delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}
