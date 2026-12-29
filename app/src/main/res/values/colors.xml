@@ -48,4 +48,10 @@
     <!-- أحمر واضح: لزر الرفض (Reject) في طلبات التأجير الواردة ورسائل الخطأ -->
     <color name="red_danger">#DC2626</color>
 
+    <!-- ألوان إضافية من تصميم فيجما (Sprint 2) -->
+    <color name="amber_dark">#92400E</color>
+    <color name="amber_darker">#78350F</color>
+    <color name="toggle_track">#F1F5F9</color>
+    <color name="thumb_bg">#E5E7EB</color>
+
 </resources>
