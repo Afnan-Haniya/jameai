@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="universities">
+    <item>University College of Applied Sciences</item>
+    <item>Islamic University</item>
+    <item>Al-Azhar University</item>
+    <item>Al-Aqsa University</item>
+    <item>Al-Quds Open University</item>
+    <item>Palestine University</item>
+    <item>Gaza University</item>
+    <item>Al-Israa University</item>
+    </string-array>
+</resources>

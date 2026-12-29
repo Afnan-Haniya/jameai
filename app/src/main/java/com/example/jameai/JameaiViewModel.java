@@ -3,6 +3,9 @@ package com.example.jameai;
 
 import android.app.Application;
 
+import android.graphics.Bitmap;
+import android.net.Uri;
+import androidx.lifecycle.MutableLiveData;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -16,15 +19,31 @@ public class JameaiViewModel extends AndroidViewModel {
 
 
     private JameaiRepository repository;
-
+    private final MutableLiveData<UiState> authState = new MutableLiveData<>();
+    private final MutableLiveData<Bitmap> idCardPhoto = new MutableLiveData<>();
 
     public JameaiViewModel(@NonNull Application application) {
         super(application);
         repository = new JameaiRepository(application);
     }
 
+    // --- Auth ---
+    public LiveData<UiState> getAuthState() {
+        return authState;
+    }
 
-    // --- User ---
+    public void registerUser(User user, String password) {
+        repository.registerUser(user, password, authState);
+    }
+
+    public LiveData<Bitmap> getIdCardPhoto() {
+        return idCardPhoto;
+    }
+
+    public void loadIdCardPhoto(Uri uri) {
+        repository.loadPhoto(uri, idCardPhoto);
+    }
+        // --- User ---
     public void insertUser(User user) {
         repository.insertUser(user);
     }
