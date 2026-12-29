@@ -8,8 +8,8 @@ import androidx.room.TypeConverters;
 @TypeConverters({JameaiConverter.class})
 public class User {
     @PrimaryKey(autoGenerate = true)
-    private String firebaseUid;
     private int id;
+    private String firebaseUid;
     private String fullName;
     private String universityIdNumber;
     private String universityName;
