@@ -7,7 +7,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 @Database(
         entities = {User.class, Tool.class, Rental.class, FavoriteTool.class},
-        version = 2,
+        version = 3,
         exportSchema = false
 )
 public abstract class JameaiDatabase extends RoomDatabase {
