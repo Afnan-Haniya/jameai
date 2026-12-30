@@ -5,7 +5,7 @@ import java.util.Locale;
 public class PriceFormatter {
 
     public static String format(double price) {
-        if (price == Math.rint(price)) {
+        if (price % 1 == 0) {
             return String.format(Locale.US, "%.0f NIS", price);
         }
         return String.format(Locale.US, "%.1f NIS", price);
