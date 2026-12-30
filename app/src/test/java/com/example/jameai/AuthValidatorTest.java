@@ -71,4 +71,14 @@ public class AuthValidatorTest {
     public void emailIsBuiltFromUniversityId() {
         assertEquals("220234866@jame3i.example.com", AuthValidator.toEmail(" 220234866 "));
     }
+
+    @Test
+    public void loginPasswordIsRequired() {
+        assertEquals("Password is required", AuthValidator.loginPasswordError(""));
+    }
+
+    @Test
+    public void loginDoesNotCheckPasswordStrength() {
+        assertNull(AuthValidator.loginPasswordError("abc"));
+    }
 }
