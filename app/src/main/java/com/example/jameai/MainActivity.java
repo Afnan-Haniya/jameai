@@ -129,11 +129,11 @@ public class MainActivity extends AppCompatActivity {
         } else if (itemId == R.id.nav_meetups) {
             return ComingSoonFragment.newInstance("Safe meetup points are planned for Sprint 4.");
         } else if (itemId == R.id.nav_rentals) {
-            return new HomeFragment();
+            return ComingSoonFragment.newInstance("My rentals is the next step of US03.");
         } else if (itemId == R.id.nav_add_tool) {
             return ComingSoonFragment.newInstance("Adding tools comes with US04.");
         } else {
-            return ComingSoonFragment.newInstance("The tools list is the next step of US03.");
+            return new HomeFragment();
         }
     }
 
