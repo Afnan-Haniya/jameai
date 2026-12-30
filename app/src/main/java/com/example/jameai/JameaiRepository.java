@@ -24,7 +24,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
 import java.util.Map;
-
+import com.google.firebase.firestore.DocumentSnapshot;
 
 public class JameaiRepository {
 
@@ -95,7 +95,68 @@ public class JameaiRepository {
                     }
                 });
     }
+    public void loginUser(String universityId, String password, final MutableLiveData<UiState> result) {
+        result.setValue(UiState.loading());
+        if (!NetworkUtils.isOnline(application)) {
+            result.setValue(UiState.error(NetworkUtils.OFFLINE_MESSAGE));
+            return;
+        }
+        String email = AuthValidator.toEmail(universityId);
+        firebaseAuth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
+                        if (task.isSuccessful() && firebaseUser != null) {
+                            loadProfile(firebaseUser.getUid(), result);
+                        } else {
+                            result.setValue(UiState.error(authErrorMessage(task.getException())));
+                        }
+                    }
+                });
+    }
 
+    private void loadProfile(final String uid, final MutableLiveData<UiState> result) {
+        firestore.collection(USERS).document(uid).get()
+                .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        if (!task.isSuccessful() || !task.getResult().exists()) {
+                            firebaseAuth.signOut();
+                            result.setValue(UiState.error("Could not load your profile. Please try again."));
+                            return;
+                        }
+                        DocumentSnapshot profile = task.getResult();
+                        User user = new User(
+                                profile.getString("fullName"),
+                                profile.getString("universityIdNumber"),
+                                profile.getString("universityName"),
+                                profile.getString("faculty"),
+                                null,
+                                Boolean.TRUE.equals(profile.getBoolean("isVerified")),
+                                0, 0, 0, 0);
+                        user.setFirebaseUid(uid);
+                        cacheUser(user, result);
+                    }
+                });
+    }
+
+    public void logoutUser() {
+        firebaseAuth.signOut();
+    }
+
+    /** Profile of the signed-in student, read from Room so it also works offline. */
+    public LiveData<User> getCurrentUser() {
+        return userDao.getUserByUid(getCurrentUid());
+    }
+
+    public String getCurrentUid() {
+        FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
+        if (firebaseUser == null) {
+            return "";
+        }
+        return firebaseUser.getUid();
+    }
     private void cacheUser(final User user, final MutableLiveData<UiState> result) {
         JameaiDatabase.databaseWriteExecutor.execute(new Runnable() {
             @Override
