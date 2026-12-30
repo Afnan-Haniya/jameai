@@ -13,6 +13,13 @@ if (isBlank(name)) {
 }
             return null;
 }
+        /** Login only checks that the password is not empty. Firebase checks if it is correct. */
+        public static String loginPasswordError(String password) {
+            if (password == null || password.isEmpty()) {
+                return "Password is required";
+            }
+            return null;
+        }
 
 public static String universityIdError(String id) {
     if (isBlank(id)) {return "University ID is required";}

@@ -8,6 +8,7 @@ import android.os.Looper;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.jameai.databinding.ActivitySplashBinding;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class Splash extends AppCompatActivity {
 
@@ -26,9 +27,11 @@ public class Splash extends AppCompatActivity {
                 boolean isOnboardingDone = prefs.getBoolean("onboarding_done", false);
 
                 Intent intent;
-                if (isOnboardingDone) {
-                    // We will update this to LoginActivity once it is built
+               if (isOnboardingDone && FirebaseAuth.getInstance().getCurrentUser() != null) {
+                    // Firebase remembers the student on this phone, so this works offline too
                     intent = new Intent(Splash.this, MainActivity.class);
+                } else if (isOnboardingDone) {
+                    intent = new Intent(Splash.this, LoginActivity.class);
                 } else {
                     intent = new Intent(Splash.this, onBoarding.class);
                 }

@@ -35,7 +35,21 @@ public class JameaiViewModel extends AndroidViewModel {
     public void registerUser(User user, String password) {
         repository.registerUser(user, password, authState);
     }
+    public void loginUser(String universityId, String password) {
+        repository.loginUser(universityId, password, authState);
+    }
 
+    public void logoutUser() {
+        repository.logoutUser();
+    }
+
+    public LiveData<User> getCurrentUser() {
+        return repository.getCurrentUser();
+    }
+
+    public String getCurrentUid() {
+        return repository.getCurrentUid();
+    }
     public LiveData<Bitmap> getIdCardPhoto() {
         return idCardPhoto;
     }
