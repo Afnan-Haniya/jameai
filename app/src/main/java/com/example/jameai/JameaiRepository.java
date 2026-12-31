@@ -272,6 +272,9 @@ public class JameaiRepository {
     }
 
 
+    public LiveData<List<Tool>> getTools(String faculty, boolean onlyAvailable) {
+        return toolDao.getTools(faculty, onlyAvailable);
+    }
     public LiveData<List<Tool>> getAllTools() {
         return toolDao.getAllTools();
     }

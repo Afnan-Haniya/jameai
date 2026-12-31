@@ -25,6 +25,7 @@ public class Tool {
     private String isbnOrBarcode;
     private String title;
     private String category;
+    private String faculty;
     private String condition;
     private String description;
     private double dailyPrice;
@@ -115,6 +116,14 @@ public class Tool {
 
     public void setCategory(String category) {
         this.category = category;
+    }
+
+    public String getFaculty() {
+        return faculty;
+    }
+
+    public void setFaculty(String faculty) {
+        this.faculty = faculty;
     }
 
     public String getCondition() {

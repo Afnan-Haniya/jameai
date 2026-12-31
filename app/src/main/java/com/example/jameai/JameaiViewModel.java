@@ -17,7 +17,10 @@ import java.util.List;
 
 public class JameaiViewModel extends AndroidViewModel {
 
+    public static final String ALL_FACULTIES = "All";
 
+    private String selectedFaculty = ALL_FACULTIES;
+    private boolean onlyAvailable = true;
     private JameaiRepository repository;
     private final MutableLiveData<UiState> authState = new MutableLiveData<>();
     private final MutableLiveData<Bitmap> idCardPhoto = new MutableLiveData<>();
@@ -80,6 +83,27 @@ public class JameaiViewModel extends AndroidViewModel {
 
     public LiveData<User> getUserById(int userId) {
         return repository.getUserById(userId);
+    }
+
+    // --- Home list ---
+    public LiveData<List<Tool>> getTools() {
+        return repository.getTools(selectedFaculty, onlyAvailable);
+    }
+
+    public String getSelectedFaculty() {
+        return selectedFaculty;
+    }
+
+    public void setSelectedFaculty(String faculty) {
+        selectedFaculty = faculty;
+    }
+
+    public boolean isOnlyAvailable() {
+        return onlyAvailable;
+    }
+
+    public void setOnlyAvailable(boolean onlyAvailable) {
+        this.onlyAvailable = onlyAvailable;
     }
 
 

@@ -22,4 +22,10 @@ public interface ToolDao {
             LiveData<List<Tool>> searchTools(String keyword);
     @Query("SELECT * FROM Tool WHERE id = :toolId")
     LiveData<Tool> getToolById(int toolId);
+
+    // faculty = "All" returns every faculty. onlyAvailable = false also returns rented tools.
+    @Query("SELECT * FROM Tool WHERE (:faculty = 'All' OR faculty = :faculty) "
+            + "AND (:onlyAvailable = 0 OR isAvailable = 1) "
+            + "ORDER BY isFeatured DESC, id DESC")
+    LiveData<List<Tool>> getTools(String faculty, boolean onlyAvailable);
 }
