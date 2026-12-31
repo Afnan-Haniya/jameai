@@ -24,6 +24,7 @@ public class JameaiViewModel extends AndroidViewModel {
     private JameaiRepository repository;
     private final MutableLiveData<UiState> authState = new MutableLiveData<>();
     private final MutableLiveData<Bitmap> idCardPhoto = new MutableLiveData<>();
+    private final MutableLiveData<UiState> publishState = new MutableLiveData<>();
 
     public JameaiViewModel(@NonNull Application application) {
         super(application);
@@ -112,6 +113,13 @@ public class JameaiViewModel extends AndroidViewModel {
         repository.insertTool(tool);
     }
 
+    public LiveData<UiState> getPublishState() {
+        return publishState;
+    }
+
+    public void publishTool(Tool tool) {
+        repository.publishTool(tool, publishState);
+    }
 
     public void updateTool(Tool tool) {
         repository.updateTool(tool);
