@@ -251,7 +251,25 @@ public class JameaiRepository {
         });
     }
 
-
+    /** Saves a new tool in Room under the signed-in student. */
+    public void publishTool(final Tool tool, final MutableLiveData<UiState> result) {
+        final String uid = getCurrentUid();
+        JameaiDatabase.databaseWriteExecutor.execute(new Runnable() {
+            @Override
+            public void run() {
+                User owner = userDao.getUserByUidSync(uid);
+                if (owner == null) {
+                    result.postValue(UiState.error("Please log out and log in again."));
+                    return;
+                }
+                tool.setOwnerId(owner.getId());
+                tool.setOwnerName(owner.getFullName());
+                tool.setUniversityName(owner.getUniversityName());
+                toolDao.insertTool(tool);
+                result.postValue(UiState.success("Tool published"));
+            }
+        });
+    }
     public void updateTool(final Tool tool) {
         JameaiDatabase.databaseWriteExecutor.execute(new Runnable() {
             @Override

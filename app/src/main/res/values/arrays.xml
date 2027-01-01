@@ -10,4 +10,28 @@
     <item>Gaza University</item>
     <item>Al-Israa University</item>
     </string-array>
+    <!-- US05: available categories -->
+    <string-array name="categories">
+        <item>Textbooks</item>
+        <item>Calculators</item>
+        <item>Lab Gear</item>
+        <item>Electronics</item>
+        <item>Engineering Kits</item>
+        <item>Stationery</item>
+    </string-array>
+
+    <!-- Same names as the tabs in fragment_home.xml -->
+    <string-array name="faculties">
+        <item>Engineering</item>
+        <item>IT</item>
+        <item>Medicine</item>
+        <item>Nursing</item>
+    </string-array>
+
+    <string-array name="conditions">
+        <item>Like new</item>
+        <item>Very good</item>
+        <item>Good</item>
+        <item>Fair</item>
+    </string-array>
 </resources>
